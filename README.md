@@ -33,7 +33,7 @@ You can also create your own shop on the **Register** page.
 | 0 | **Home page** | Centered headline with Create account / Try demo, and a **demo video** (a real screen recording of the app: dashboard, products, making a bill, invoice, restock, reports). When signed in, buttons switch to "Go to dashboard" |
 | 1 | **Sign in** | Email + password with show/hide button, clear error messages, small "Try demo account" row |
 | 2 | **Create account** | Business details (name, owner, phone, GSTIN, address) + login details (email, password, confirm). Works for any kind of shop |
-| 3 | **Dashboard** | Today's sales, bills today, total products, low-stock count. Sales line chart for the week, top-5 products bar chart, latest 5 bills, low-stock banner |
+| 3 | Dashboard** | Today's sales, bills today, total products, low-stock count. Sales line chart for the week, top-5 products bar chart, latest 5 bills, low-stock banner |
 | 4 | **Products** | Inventory value report (stock value at cost and selling price, possible profit). Search, filter by category and status, edit, delete with confirmation, Export CSV |
 | 5 | **Add / Edit Product** | Same page for both (`?id=` = edit). Unique SKU, GST 0/5/12/18 %, units pcs/set/pair/metre, live price and margin preview |
 | 6 | **Low Stock** | Items at or below their alert level, most urgent first, out-of-stock in red, quick restock on each row |
