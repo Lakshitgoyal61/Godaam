@@ -1,0 +1,227 @@
+/*
+ * landing.css
+ * Home page (index.html): header, centered hero, demo video, footer. Colours and buttons come from common.css.
+ */
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.landing main {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Buttons with an arrow icon */
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.site-logo:hover {
+  text-decoration: none;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #fff;
+}
+
+.logo-mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- Hero (centered) ---------- */
+.hero {
+  max-width: 720px;
+  padding: 96px 24px 72px;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.hero h1 {
+  margin-top: 14px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-sub {
+  max-width: 520px;
+  margin: 16px auto 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.hero-buttons .btn {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+
+.works-for {
+  margin-top: 26px;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+/* ---------- Shared section heading ---------- */
+.section-title {
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* "Watch the demo video" link under the hero */
+.watch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.watch-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Demo video ---------- */
+.demo-video {
+  padding-top: 56px;
+  padding-bottom: 72px;
+  border-top: 1px solid var(--border);
+}
+
+.section-sub {
+  max-width: 520px;
+  margin: 8px auto 28px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--dark);
+}
+
+/* Sections fade in when scrolled into view (landing.js adds "visible") */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* People who turn off animations in their system settings get none */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------- Tablet & mobile ---------- */
+@media (max-width: 760px) {
+  .hero {
+    padding: 56px 20px 48px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  /* Only one header button on very small phones */
+  .header-buttons .btn-primary {
+    display: none;
+  }
+}

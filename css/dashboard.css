@@ -1,0 +1,22 @@
+/*
+ * dashboard.css
+ * Page styles for the Dashboard. The number strip, chart cards and tables
+ * come from common.css.
+ */
+
+/* Yellow "products running low" banner */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border-radius: var(--radius);
+  background: var(--yellow-100);
+  color: #713f12;
+  font-weight: 500;
+}
+
+.banner p {
+  flex: 1;
+}

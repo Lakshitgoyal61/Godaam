@@ -1,0 +1,269 @@
+/*
+ * auth.css
+ * Sign in and Create account pages.
+ * Left: dark slate panel with the product name and 3 features.
+ * Right: the form on a light background. Colours come from common.css.
+ */
+
+.auth-body {
+  background: var(--bg);
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  min-height: 100vh;
+}
+
+/* ---------- Left panel ---------- */
+.auth-aside {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 40px;
+  background: var(--dark);
+  color: #d6d4de;
+}
+
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.auth-logo:hover {
+  text-decoration: none;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #fff;
+}
+
+.logo-mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.auth-intro {
+  margin: auto 0;
+}
+
+.auth-intro h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.auth-intro p {
+  margin-top: 10px;
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.auth-features {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.auth-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.auth-features svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.auth-aside-footer {
+  font-size: 12.5px;
+  color: #9a98a8;
+}
+
+/* ---------- Right: form ---------- */
+.auth-main {
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.auth-card-wide {
+  max-width: 560px;
+}
+
+.auth-card h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.auth-subtitle {
+  margin: 4px 0 24px;
+  color: var(--text-muted);
+}
+
+.auth-card form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-card .btn-block {
+  height: 42px;
+  margin-top: 4px;
+}
+
+/* Small headings that split the register form into two groups */
+.form-group-title {
+  margin-bottom: -4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-group-title + .form-grid {
+  margin-bottom: 6px;
+}
+
+/* Password input with the show / hide button inside it */
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap .input {
+  padding-right: 42px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--text);
+  background: var(--surface-muted);
+}
+
+.password-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Red error box above the form */
+.form-alert {
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid #f5c2bb;
+  border-radius: var(--radius-sm);
+  background: var(--red-100);
+  color: var(--red-700);
+  font-size: 13.5px;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.auth-switch a {
+  font-weight: 600;
+}
+
+/* Small, quiet demo account row */
+.demo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.demo-creds {
+  display: block;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.made-by-note {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.made-by-note:empty {
+  display: none;
+}
+
+.auth-logo-mobile {
+  display: none;
+  margin-bottom: 28px;
+  color: var(--text);
+}
+
+/* ---------- Tablet & mobile: hide the left panel ---------- */
+@media (max-width: 860px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-aside {
+    display: none;
+  }
+
+  .auth-logo-mobile {
+    display: inline-flex;
+  }
+
+  .auth-main {
+    place-items: start center;
+    padding: 32px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-row {
+    flex-wrap: wrap;
+  }
+}

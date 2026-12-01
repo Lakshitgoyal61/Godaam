@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account - Godaam</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body class="auth-body">
+  <div class="auth-layout">
+    <!-- Left: product information (hidden on small screens) -->
+    <aside class="auth-aside">
+      <a class="auth-logo" href="index.html">
+        <span class="logo-mark"><i data-lucide="package"></i></span>
+        Godaam
+      </a>
+
+      <div class="auth-intro">
+        <h2>Set up your business.</h2>
+        <p>Your business details appear on every invoice. You can change them later in Shop Profile.</p>
+
+        <ul class="auth-features">
+          <li><i data-lucide="boxes"></i>Inventory Management</li>
+          <li><i data-lucide="receipt"></i>Billing &amp; Sales</li>
+          <li><i data-lucide="bell-ring"></i>Stock Alerts</li>
+        </ul>
+      </div>
+
+      <p class="auth-aside-footer">© <span class="current-year"></span> Godaam</p>
+    </aside>
+
+    <!-- Right: registration form -->
+    <main class="auth-main">
+      <div class="auth-card auth-card-wide">
+        <a class="auth-logo auth-logo-mobile" href="index.html">
+          <span class="logo-mark"><i data-lucide="package"></i></span>
+          Godaam
+        </a>
+
+        <h1>Create your account</h1>
+        <p class="auth-subtitle">Enter your business details to get started.</p>
+
+        <div class="form-alert hidden" id="registerError" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <p class="form-group-title">Business details</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="shop_name">Business name</label>
+              <input class="input" id="shop_name" name="shop_name" placeholder="Your shop or business name" autocomplete="organization">
+              <small class="field-error" data-error-for="shop_name"></small>
+            </div>
+
+            <div class="field">
+              <label for="owner_name">Owner name</label>
+              <input class="input" id="owner_name" name="owner_name" placeholder="Full name" autocomplete="name">
+              <small class="field-error" data-error-for="owner_name"></small>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input class="input" type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" autocomplete="tel">
+              <small class="field-error" data-error-for="phone"></small>
+            </div>
+
+            <div class="field">
+              <label for="gstin">GSTIN <span class="optional">(optional)</span></label>
+              <input class="input" id="gstin" name="gstin" placeholder="15-character GSTIN" maxlength="15">
+              <small class="field-error" data-error-for="gstin"></small>
+            </div>
+
+            <div class="field span-2">
+              <label for="address">Business address</label>
+              <textarea class="textarea" id="address" name="address" rows="2" placeholder="Street, city, state, PIN code"></textarea>
+              <small class="field-error" data-error-for="address"></small>
+            </div>
+          </div>
+
+          <p class="form-group-title">Login details</p>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="email">Email</label>
+              <input class="input" type="email" id="email" name="email" placeholder="you@business.com" autocomplete="email">
+              <small class="field-error" data-error-for="email"></small>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input class="input" type="password" id="password" name="password" placeholder="At least 6 characters" autocomplete="new-password">
+              <small class="field-error" data-error-for="password"></small>
+            </div>
+
+            <div class="field">
+              <label for="confirm_password">Confirm password</label>
+              <input class="input" type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" autocomplete="new-password">
+              <small class="field-error" data-error-for="confirm_password"></small>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="registerBtn">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+        <p class="made-by-note" data-made-by></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.85.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/register.js"></script>
+</body>
+</html>

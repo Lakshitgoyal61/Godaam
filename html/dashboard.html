@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Godaam</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="dashboard">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="topbar-title">
+          <h1 id="shopTitle">Dashboard</h1>
+          <p>Dashboard</p>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-secondary" href="product-form.html">➕ Add Product</a>
+          <a class="btn btn-primary" href="new-bill.html">🧾 New Bill</a>
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- Shown only when some products are at or below their alert level -->
+        <div class="banner hidden" id="lowStockBanner">
+          <span>⚠️</span>
+          <p id="lowStockText"></p>
+          <a class="btn btn-secondary btn-sm" href="low-stock.html">Restock</a>
+        </div>
+
+        <!-- 4 numbers at the top -->
+        <div class="stat-grid">
+          <div>
+            <div class="stat-label">💰 Today's Sales</div>
+            <div class="stat-value" id="statSales">—</div>
+          </div>
+          <div>
+            <div class="stat-label">🧾 Bills Today</div>
+            <div class="stat-value" id="statBills">—</div>
+          </div>
+          <div>
+            <div class="stat-label">📦 Total Products</div>
+            <div class="stat-value" id="statProducts">—</div>
+          </div>
+          <div>
+            <div class="stat-label">⚠️ Low-Stock Items</div>
+            <div class="stat-value" id="statLow">—</div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="chart-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Sales in the last 7 days</h2>
+                <p id="weekTotal"></p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box" id="salesChartBox"><canvas id="salesChart"></canvas></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Top 5 products</h2>
+                <p>By sales value (₹)</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box" id="topChartBox"><canvas id="topChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent bills -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent bills</h2>
+            <a href="sales.html">View all →</a>
+          </div>
+          <div id="recentBills"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

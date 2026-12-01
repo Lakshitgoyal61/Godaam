@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product - Godaam</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/products.css">
+</head>
+<body data-page="product-form">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <h1 id="formTitle">Add product</h1>
+          <p id="formSubtitle">Add a new item to your inventory.</p>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-ghost" href="products.html">⬅️ Back to products</a>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="form-layout">
+          <form class="card" id="productForm" novalidate>
+            <!-- Basic details -->
+            <div class="card-body form-section">
+              <h2 class="form-section-title">Basic details</h2>
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="name">Product name</label>
+                  <input class="input" id="name" name="name" placeholder="e.g. 3-Seater Fabric Sofa">
+                  <small class="field-error" data-error-for="name"></small>
+                </div>
+                <div class="field">
+                  <label for="sku">SKU / item code</label>
+                  <input class="input" id="sku" name="sku" placeholder="e.g. LR-SOFA-3S" maxlength="30">
+                  <small class="field-hint">Must be unique. Letters, numbers, - and _.</small>
+                  <small class="field-error" data-error-for="sku"></small>
+                </div>
+                <div class="field">
+                  <label for="category">Category</label>
+                  <input class="input" id="category" name="category" list="categoryList" placeholder="Choose or type a category">
+                  <datalist id="categoryList"></datalist>
+                  <small class="field-error" data-error-for="category"></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pricing -->
+            <div class="card-body form-section">
+              <h2 class="form-section-title">Pricing &amp; tax</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cost_price">Cost price (per unit)</label>
+                  <div class="input-affix">
+                    <span class="affix affix-left">₹</span>
+                    <input class="input" type="number" id="cost_price" name="cost_price" min="0" step="0.01" placeholder="0.00">
+                  </div>
+                  <small class="field-error" data-error-for="cost_price"></small>
+                </div>
+                <div class="field">
+                  <label for="selling_price">Selling price (per unit, before GST)</label>
+                  <div class="input-affix">
+                    <span class="affix affix-left">₹</span>
+                    <input class="input" type="number" id="selling_price" name="selling_price" min="0" step="0.01" placeholder="0.00">
+                  </div>
+                  <small class="field-error" data-error-for="selling_price"></small>
+                </div>
+                <div class="field span-2">
+                  <label id="gstLabel">GST rate</label>
+                  <div class="segmented" role="radiogroup" aria-labelledby="gstLabel">
+                    <label><input type="radio" name="gst_rate" value="0"><span>0%</span></label>
+                    <label><input type="radio" name="gst_rate" value="5"><span>5%</span></label>
+                    <label><input type="radio" name="gst_rate" value="12"><span>12%</span></label>
+                    <label><input type="radio" name="gst_rate" value="18" checked><span>18%</span></label>
+                  </div>
+                  <small class="field-error" data-error-for="gst_rate"></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stock -->
+            <div class="card-body form-section">
+              <h2 class="form-section-title">Stock</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="stock">Stock quantity</label>
+                  <input class="input" type="number" id="stock" name="stock" min="0" step="1" placeholder="0">
+                  <small class="field-error" data-error-for="stock"></small>
+                </div>
+                <div class="field">
+                  <label for="unit">Unit</label>
+                  <select class="select" id="unit" name="unit">
+                    <option value="pcs">pcs (pieces)</option>
+                    <option value="set">set</option>
+                    <option value="pair">pair</option>
+                    <option value="metre">metre (fabric, curtains)</option>
+                  </select>
+                  <small class="field-error" data-error-for="unit"></small>
+                </div>
+                <div class="field">
+                  <label for="low_stock_threshold">Low-stock alert at</label>
+                  <input class="input" type="number" id="low_stock_threshold" name="low_stock_threshold" min="0" step="any" value="2">
+                  <small class="field-hint">You'll be alerted when stock reaches this level.</small>
+                  <small class="field-error" data-error-for="low_stock_threshold"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <a class="btn btn-secondary" href="products.html">Cancel</a>
+              <button type="submit" class="btn btn-primary" id="saveBtn">✅<span id="saveBtnText">Add product</span></button>
+            </div>
+          </form>
+
+          <!-- Live pricing preview -->
+          <aside class="card preview-card">
+            <div class="card-header"><h2>Pricing preview</h2></div>
+            <div class="card-body">
+              <div class="preview-row"><span>Selling price</span><strong id="pvSelling">₹0.00</strong></div>
+              <div class="preview-row"><span id="pvGstLabel">GST (18%)</span><strong id="pvGst">₹0.00</strong></div>
+              <div class="preview-row total"><span>Customer pays</span><strong id="pvTotal">₹0.00</strong></div>
+              <div class="preview-row"><span>Your margin / unit</span><strong id="pvMargin">₹0.00</strong></div>
+              <div class="preview-row"><span>Stock value (at cost)</span><strong id="pvStockValue">₹0.00</strong></div>
+              <p class="preview-note">GST is added on top of the selling price when you make a bill.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/product-form.js"></script>
+</body>
+</html>

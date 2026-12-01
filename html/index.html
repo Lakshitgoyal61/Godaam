@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Godaam - Inventory &amp; Billing</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/landing.css">
+</head>
+<body class="landing">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="logo-mark"><i data-lucide="package"></i></span>
+        Godaam
+      </a>
+      <nav class="header-buttons" id="headerButtons">
+        <a class="btn btn-secondary btn-sm" href="login.html">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="register.html">Create account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero (centered) -->
+    <section class="hero container">
+      <p class="eyebrow">For shops and small businesses</p>
+      <h1>Inventory &amp; Billing, Simplified.</h1>
+      <p class="hero-sub">Manage products, track stock and create GST bills for your shop, all in one place.</p>
+      <div class="hero-buttons" id="heroButtons">
+        <a class="btn btn-primary" href="register.html">Create your account</a>
+        <a class="btn btn-secondary" href="login.html?demo=1">Try demo</a>
+      </div>
+      <p class="works-for">Works for furniture, grocery, electronics, clothing and hardware stores.</p>
+      <a class="watch-link" href="#demo"><i data-lucide="play-circle"></i>Watch the demo video</a>
+    </section>
+
+    <!-- Demo video: a real screen recording of Godaam being used -->
+    <section class="demo-video container reveal" id="demo">
+      <h2 class="section-title">See how it works</h2>
+      <p class="section-sub">A short walkthrough: dashboard, products, making a bill, the invoice, restocking and reports.</p>
+      <video class="video" controls preload="metadata" poster="../assets/godaam-demo-poster.jpg">
+        <source src="../assets/godaam-demo.mp4" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span class="current-year"></span> Godaam · Inventory &amp; Billing</span>
+      <span data-made-by></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.85.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/landing.js"></script>
+</body>
+</html>

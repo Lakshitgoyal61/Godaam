@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Godaam</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/products.css">
+</head>
+<body data-page="products">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <h1>Products</h1>
+          <p id="productsSubtitle">Everything you sell, in one list.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary" id="exportBtn">📥 Export CSV</button>
+          <a class="btn btn-primary" href="product-form.html">➕ Add Product</a>
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- Inventory value report -->
+        <div class="stat-grid">
+          <div>
+            <div class="stat-label">🛋️ Products</div>
+            <div class="stat-value" id="statCount">—</div>
+            <div class="stat-note" id="statUnits"></div>
+          </div>
+          <div>
+            <div class="stat-label">💰 Stock value (cost)</div>
+            <div class="stat-value" id="statCostValue">—</div>
+            <div class="stat-note">What you paid for the stock</div>
+          </div>
+          <div>
+            <div class="stat-label">🏷️ Stock value (selling)</div>
+            <div class="stat-value" id="statSellValue">—</div>
+            <div class="stat-note">If everything is sold (before GST)</div>
+          </div>
+          <div>
+            <div class="stat-label">📈 Possible profit</div>
+            <div class="stat-value" id="statProfit">—</div>
+            <div class="stat-note">Selling value − cost value</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <!-- Filters -->
+          <div class="toolbar">
+            <input class="input search" type="search" id="searchInput" placeholder="🔍 Search by name or SKU" aria-label="Search products">
+            <select class="select" id="categoryFilter" aria-label="Filter by category">
+              <option value="">All categories</option>
+            </select>
+            <select class="select" id="statusFilter" aria-label="Filter by stock status">
+              <option value="">All stock status</option>
+              <option value="in">In Stock</option>
+              <option value="low">Low Stock</option>
+              <option value="out">Out of Stock</option>
+            </select>
+          </div>
+
+          <!-- Table is drawn here by products.js -->
+          <div id="productsTable"></div>
+          <div class="table-footer hidden" id="productsFooter"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers - Godaam</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body data-page="customers">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="topbar-title">
+          <h1>Customers</h1>
+          <p id="customersSubtitle">People who bought from your shop.</p>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-primary" href="new-bill.html">🧾 New Bill</a>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="card">
+          <div class="toolbar">
+            <input class="input search" type="search" id="searchInput" placeholder="🔍 Search by name or phone" aria-label="Search customers">
+          </div>
+          <div id="customersTable"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/customers.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice - Godaam</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/invoice.css">
+</head>
+<body data-page="invoice">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Invoice</h1>
+          <p id="pageSubtitle"></p>
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- The invoice "paper". Filled in by invoice.js -->
+        <article class="invoice" id="invoice">
+          <header class="inv-header">
+            <div>
+              <h2 class="inv-shop" id="shopName"></h2>
+              <p class="inv-shop-line" id="shopAddress"></p>
+              <p class="inv-shop-line" id="shopPhone"></p>
+              <p class="inv-shop-line" id="shopGstin"></p>
+            </div>
+            <div class="inv-title-block">
+              <div class="inv-title">Tax Invoice</div>
+              <dl class="inv-meta">
+                <dt>Invoice no.</dt><dd id="invoiceNo"></dd>
+                <dt>Date</dt><dd id="invoiceDate"></dd>
+                <dt>Time</dt><dd id="invoiceTime"></dd>
+              </dl>
+            </div>
+          </header>
+
+          <section class="inv-parties">
+            <div>
+              <div class="inv-label">Billed to</div>
+              <div class="inv-strong" id="customerName"></div>
+              <div class="inv-muted" id="customerPhone"></div>
+            </div>
+            <div class="inv-right">
+              <div class="inv-label">Payment</div>
+              <div class="inv-strong" id="paymentMethod"></div>
+              <div class="inv-muted">Paid in full</div>
+            </div>
+          </section>
+
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th class="col-no">#</th>
+                <th>Item</th>
+                <th class="text-right">Qty</th>
+                <th class="text-right">Rate</th>
+                <th class="text-right">GST</th>
+                <th class="text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceItems"></tbody>
+          </table>
+
+          <section class="inv-bottom">
+            <div class="inv-words">
+              <div class="inv-label">Amount in words</div>
+              <p id="amountWords"></p>
+            </div>
+            <dl class="inv-totals">
+              <dt>Subtotal</dt><dd id="subtotal"></dd>
+              <dt>GST</dt><dd id="gstTotal"></dd>
+              <dt id="discountLabel">Discount</dt><dd id="discountAmount"></dd>
+              <dt class="grand">Grand total</dt><dd class="grand" id="grandTotal"></dd>
+            </dl>
+          </section>
+
+          <footer class="inv-footer">
+            <p class="inv-thanks">Thank you, visit again!</p>
+            <p class="inv-muted">This is a computer-generated invoice and does not need a signature.</p>
+          </footer>
+        </article>
+
+        <!-- Buttons under the invoice (hidden when printing) -->
+        <div class="invoice-actions">
+          <div class="actions-left">
+            <button type="button" class="btn btn-ghost" id="backBtn">⬅️ Back</button>
+            <a class="btn btn-secondary" href="new-bill.html">➕ New Bill</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/invoice.js"></script>
+</body>
+</html>

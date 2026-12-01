@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Low Stock - Godaam</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/products.css">
+</head>
+<body data-page="low-stock">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <h1>Low stock alerts</h1>
+          <p>Items at or below their alert level. Most urgent first.</p>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-secondary" href="products.html">📦 All products</a>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="low-summary hidden" id="lowSummary">
+          <span class="summary-chip"><span class="dot dot-danger"></span><span id="outCount">0</span>&nbsp;out of stock</span>
+          <span class="summary-chip"><span class="dot dot-warning"></span><span id="lowCount">0</span>&nbsp;running low</span>
+        </div>
+
+        <div class="card">
+          <div id="lowStockTable"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/low-stock.js"></script>
+</body>
+</html>

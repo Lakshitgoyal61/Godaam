@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Bill - Godaam</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/billing.css">
+</head>
+<body data-page="new-bill">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <h1>New bill</h1>
+          <p>Search a product, add it to the cart, and generate the bill.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary" id="clearCartBtn" disabled>🗑️ Clear cart</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="pos">
+          <!-- LEFT: all products (click + to add) and the cart -->
+          <div class="pos-left">
+            <div class="card">
+              <div class="card-header">
+                <h2>Products</h2>
+                <span class="muted">Click ➕ to add</span>
+              </div>
+              <div class="pos-search">
+                <input class="input search" type="search" id="productSearch" placeholder="🔍 Search by name or SKU (press / to jump here)"
+                       autocomplete="off" aria-label="Search products">
+              </div>
+              <div class="product-list" id="productList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Cart</h2></div>
+              <div id="cartItems"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT: customer, payment, totals -->
+          <aside class="card pos-checkout">
+            <div class="card-body checkout-section">
+              <h2 class="checkout-title">Customer <span class="optional">(optional)</span></h2>
+              <div class="checkout-fields">
+                <input class="input" id="customerName" placeholder="Customer name" aria-label="Customer name" maxlength="60">
+                <input class="input" type="tel" id="customerPhone" placeholder="Mobile number" aria-label="Customer mobile number"
+                       maxlength="10" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="card-body checkout-section">
+              <h2 class="checkout-title" id="paymentLabel">Payment method</h2>
+              <div class="segmented segmented-full" role="radiogroup" aria-labelledby="paymentLabel">
+                <label><input type="radio" name="payment" value="Cash" checked><span>Cash</span></label>
+                <label><input type="radio" name="payment" value="UPI"><span>UPI</span></label>
+                <label><input type="radio" name="payment" value="Card"><span>Card</span></label>
+              </div>
+            </div>
+
+            <div class="card-body checkout-section">
+              <h2 class="checkout-title" id="discountLabel">Discount</h2>
+              <div class="discount-row">
+                <div class="segmented" role="radiogroup" aria-labelledby="discountLabel">
+                  <label><input type="radio" name="discountType" value="amount" checked><span>₹</span></label>
+                  <label><input type="radio" name="discountType" value="percent"><span>%</span></label>
+                </div>
+                <input class="input" type="number" id="discountValue" min="0" step="0.01" placeholder="0" aria-label="Discount value">
+              </div>
+            </div>
+
+            <div class="card-body totals">
+              <div class="total-row"><span>Subtotal</span><span class="num" id="subtotal">₹0.00</span></div>
+              <div class="total-row"><span>GST</span><span class="num" id="gstTotal">₹0.00</span></div>
+              <div class="total-row"><span>Discount</span><span class="num" id="discountAmount">− ₹0.00</span></div>
+              <div class="total-row grand"><span>Grand total</span><span class="num" id="grandTotal">₹0.00</span></div>
+
+              <button type="button" class="btn btn-primary btn-block generate-btn" id="generateBtn" disabled>
+                ✅ Generate bill
+              </button>
+              <p class="checkout-note">Stock is reduced automatically when the bill is saved.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/new-bill.js"></script>
+</body>
+</html>

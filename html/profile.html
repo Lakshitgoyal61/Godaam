@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Profile - Godaam</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body data-page="profile">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="topbar-title">
+          <h1>Shop Profile</h1>
+          <p>These details are printed on every invoice.</p>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="profile-layout">
+          <!-- Shop details -->
+          <form class="card" id="shopForm" novalidate>
+            <div class="card-header"><h2>🏪 Shop details</h2></div>
+            <div class="card-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="shop_name">Shop name</label>
+                  <input class="input" id="shop_name" name="shop_name">
+                  <small class="field-error" data-error-for="shop_name"></small>
+                </div>
+                <div class="field">
+                  <label for="owner_name">Owner name</label>
+                  <input class="input" id="owner_name" name="owner_name">
+                  <small class="field-error" data-error-for="owner_name"></small>
+                </div>
+                <div class="field">
+                  <label for="email">Email (used to login)</label>
+                  <input class="input" id="email" disabled>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input class="input" type="tel" id="phone" name="phone" maxlength="10">
+                  <small class="field-error" data-error-for="phone"></small>
+                </div>
+                <div class="field span-2">
+                  <label for="address">Shop address</label>
+                  <textarea class="textarea" id="address" name="address" rows="2"></textarea>
+                  <small class="field-error" data-error-for="address"></small>
+                </div>
+                <div class="field span-2">
+                  <label for="gstin">GSTIN <span class="optional">(optional)</span></label>
+                  <input class="input" id="gstin" name="gstin" maxlength="15">
+                  <small class="field-error" data-error-for="gstin"></small>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary profile-save">✅ Save details</button>
+            </div>
+          </form>
+
+          <!-- Change password -->
+          <form class="card" id="passwordForm" novalidate>
+            <div class="card-header"><h2>🔒 Change password</h2></div>
+            <div class="card-body password-fields">
+              <div class="field">
+                <label for="current_password">Current password</label>
+                <input class="input" type="password" id="current_password" name="current_password">
+                <small class="field-error" data-error-for="current_password"></small>
+              </div>
+              <div class="field">
+                <label for="new_password">New password</label>
+                <input class="input" type="password" id="new_password" name="new_password" placeholder="At least 6 characters">
+                <small class="field-error" data-error-for="new_password"></small>
+              </div>
+              <div class="field">
+                <label for="confirm_password">Confirm new password</label>
+                <input class="input" type="password" id="confirm_password" name="confirm_password">
+                <small class="field-error" data-error-for="confirm_password"></small>
+              </div>
+              <button type="submit" class="btn btn-secondary" id="passwordBtn">🔒 Update password</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>

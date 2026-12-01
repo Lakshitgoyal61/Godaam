@@ -1,0 +1,201 @@
+/*
+ * products.css
+ * Styles shared by the inventory pages: Products list, Add/Edit Product form
+ * and Low Stock alerts.
+ */
+
+/* ---------- Products list ---------- */
+.table-footer {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.sku {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.stock-qty strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.stock-qty span {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* ---------- Add / Edit product form ---------- */
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.form-section-title {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 20px 20px;
+}
+
+/* Input with a ₹ or % sign inside */
+.input-affix {
+  position: relative;
+}
+
+.input-affix .affix {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input-affix .affix-left {
+  left: 12px;
+}
+
+.input-affix .affix-left + .input {
+  padding-left: 28px;
+}
+
+/* Right-hand "pricing preview" card */
+.preview-card {
+  position: sticky;
+  top: 20px;
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.preview-row span {
+  color: var(--text-muted);
+}
+
+.preview-row.total strong {
+  font-size: 17px;
+  color: var(--primary);
+}
+
+.preview-note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* ---------- Low stock page ---------- */
+.low-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.summary-chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-danger {
+  background: var(--red-700);
+}
+
+.dot-warning {
+  background: #eab308;
+}
+
+/* Out-of-stock rows are tinted red */
+.table tr.row-out td {
+  background: #fef6f5;
+}
+
+.table tr.row-out:hover td {
+  background: #fdeeec;
+}
+
+.table tr.row-out .cell-title {
+  color: var(--red-700);
+}
+
+/* Stock level bar: how much stock is left compared to the threshold */
+.level {
+  min-width: 140px;
+}
+
+.level-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.level-bar {
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: #efeee9;
+  overflow: hidden;
+}
+
+.level-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #eab308;
+}
+
+.row-out .level-bar span {
+  background: var(--red-700);
+}
+
+/* Quick restock input + button */
+.restock {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.restock .input {
+  width: 90px;
+  height: 32px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview-card {
+    position: static;
+  }
+}

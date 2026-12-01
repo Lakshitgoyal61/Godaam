@@ -1,0 +1,140 @@
+/*
+ * sales.css
+ * Styles for the Sales History & Reports page (Today / All time buttons, chart legend,
+ * table footer). The number strip, chart cards and tables come from common.css.
+ */
+
+/* ---------- Date range bar ---------- */
+.range-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.quick-ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: var(--text);
+  border-color: var(--text-faint);
+}
+
+.chip.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---------- Charts ---------- */
+.sales-charts {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.payment-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chart-box-small {
+  height: 170px;
+}
+
+/* Legend under the pie chart: one column per payment method */
+.legend-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.legend-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.legend-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.legend-list strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-list small {
+  color: var(--text-muted);
+}
+
+.legend-swatch {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* one class per payment method, same colours as the chart */
+.swatch-cash {
+  background: #b4532a;
+}
+
+.swatch-upi {
+  background: #0f8f80;
+}
+
+.swatch-card {
+  background: #5b5fa8;
+}
+
+
+/* ---------- Table ---------- */
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.table-footer:empty {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .sales-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Legend items one under another on small phones */
+  .legend-list {
+    grid-template-columns: 1fr;
+  }
+}

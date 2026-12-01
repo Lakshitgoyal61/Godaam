@@ -1,0 +1,26 @@
+/*
+ * profile.css
+ * Shop Profile page: shop details form on the left, password form on the right.
+ */
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.profile-save {
+  margin-top: 20px;
+}
+
+.password-fields {
+  display: grid;
+  gap: 16px;
+}
+
+@media (max-width: 1000px) {
+  .profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

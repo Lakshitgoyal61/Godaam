@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales &amp; Reports - Godaam</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/sales.css">
+</head>
+<body data-page="sales">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <h1>Sales &amp; reports</h1>
+          <p>All your bills and how your shop is doing.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary" id="exportBtn">📥 Export CSV</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- Today / All time -->
+        <div class="range-bar">
+          <div class="quick-ranges" role="group" aria-label="Show sales for">
+            <button type="button" class="chip" data-range="today">Today</button>
+            <button type="button" class="chip active" data-range="all">All time</button>
+          </div>
+        </div>
+
+        <!-- Summary for the selected dates -->
+        <div class="stat-grid">
+          <div>
+            <div class="stat-label">💰 Total revenue</div>
+            <div class="stat-value" id="statRevenue">—</div>
+            <div class="stat-note">With GST, after discounts</div>
+          </div>
+          <div>
+            <div class="stat-label">🧾 Number of bills</div>
+            <div class="stat-value" id="statBills">—</div>
+            <div class="stat-note">Bills made</div>
+          </div>
+          <div>
+            <div class="stat-label">🛒 Average bill</div>
+            <div class="stat-value" id="statAverage">—</div>
+            <div class="stat-note">Revenue ÷ bills</div>
+          </div>
+          <div>
+            <div class="stat-label">📈 Estimated profit</div>
+            <div class="stat-value" id="statProfit">—</div>
+            <div class="stat-note">(Selling − cost) − discounts</div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="chart-grid sales-charts">
+          <div class="card">
+            <div class="card-header">
+              <div><h2>Sales by payment method</h2><p>Share of revenue</p></div>
+            </div>
+            <div class="card-body payment-chart">
+              <div class="chart-box chart-box-small" id="paymentChartBox"><canvas id="paymentChart" role="img" aria-label="Pie chart of sales by payment method"></canvas></div>
+              <ul class="legend-list" id="paymentLegend"></ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div><h2>Sales by category</h2><p>Item value incl. GST, before bill discounts</p></div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box" id="categoryChartBox"><canvas id="categoryChart" role="img" aria-label="Bar chart of sales by product category"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bills table -->
+        <div class="card">
+          <div class="toolbar">
+            <input class="input search" type="search" id="searchInput" placeholder="🔍 Search invoice no., customer or phone" aria-label="Search bills">
+            <select class="select" id="paymentFilter" aria-label="Filter by payment method">
+              <option value="">All payments</option>
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+            </select>
+          </div>
+          <div id="billsTable"></div>
+          <div class="table-footer" id="billsFooter"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/sales.js"></script>
+</body>
+</html>
